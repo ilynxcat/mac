@@ -5,6 +5,11 @@ zstyle ':completion:*' cache-path "$HOME/.local/state/zsh/compcache"
 
 autoload -Uz compinit && compinit -d "$HOME/.local/state/zsh/zcompdump"
 
+# Developer directory quick-switcher
+if [[ -r "$HOME/.zsh/devdir.zsh" ]]; then
+	source "$HOME/.zsh/devdir.zsh"
+fi
+
 # Case-insensitive tab completion & glob matching
 zstyle ':completion:*' matcher-list 'm:{a-z}={A-Z}'
 setopt no_case_glob
@@ -36,9 +41,10 @@ export FZF_ALT_C_COMMAND='fd --type d --hidden --exclude .git'
 bindkey '^G' fzf-cd-widget
 
 # Tool aliases
-alias            lg='lazygit'
-alias      intellij='open -a "IntelliJ IDEA"'
-alias            ij='open -a "IntelliJ IDEA"'
+alias        lg='lazygit'
+alias  intellij='open -a "IntelliJ IDEA"'
+alias        ij='open -a "IntelliJ IDEA"'
+alias       dev='devdir'
 
 # Prepare custom prompt
 eval "$(starship init zsh)"
