@@ -45,6 +45,7 @@ alias        lg='lazygit'
 alias  intellij='open -a "IntelliJ IDEA"'
 alias        ij='open -a "IntelliJ IDEA"'
 alias       dev='devdir'
+alias setup.esp=". $HOME/export-esp.sh"
 
 # Prepare custom prompt
 eval "$(starship init zsh)"
