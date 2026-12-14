@@ -1,34 +1,20 @@
 #!/usr/bin/env zsh
 set -euo pipefail
 
-# This is currently unused but the `platform` variable will be used for platform-specific
-# packages in the future!
-case "$(uname -s)" in
-	Darwin) platform='mac' ;;
-	# TODO: support for linux
-	*)
-		printf 'Unsupported operating system: %s\n' "$(uname -s)" >&2
-		exit 1
-		;;
-esac
+if [ "$(uname -s)" != Darwin ]; then
+	printf 'Unsupported operating system: %s\n' "$(uname -s)" >&2
+	exit 1
+fi
 
 # Package managers
-brew_available=0    # Homebrew
-port_available=0    # MacPorts
-apt_available=0     # Debian/Ubuntu
-pacman_available=0  # Arch
+brew_available=0
+port_available=0
 
 if command -v brew &>/dev/null; then
 	brew_available=1
 fi
-if [[ "$platform" == mac ]] && command -v port &>/dev/null; then
+if command -v port &>/dev/null; then
 	port_available=1
-fi
-if [[ "$platform" == linux ]] && command -v apt &>/dev/null; then
-	apt_available=1
-fi
-if [[ "$platform" == linux ]] && command -v pacman &>/dev/null; then
-	pacman_available=1
 fi
 
 # Check for Stow, it's required to apply packages
@@ -37,20 +23,12 @@ if ! stow_bin=$(command -v stow); then
 	if (( $brew_available )); then
 		echo 'Install it with Homebrew:'
 		echo '  brew install stow'
-	elif [[ "$platform" == mac ]]; then
-		echo '`brew` not found. Install Homebrew: https://brew.sh/'
 	fi
 	if (( $port_available )); then
 		echo 'Install it with MacPorts:'
 		echo '  sudo port install stow'
-	fi
-	if (( $apt_available )); then
-		echo 'Install it with apt:'
-		echo '  sudo apt install stow'
-	fi
-	if (( $pacman_available )); then
-		echo 'Install it with pacman:'
-		echo '  sudo pacman -S stow'
+	else
+		echo '`port` not found. Install MacPorts: https://www.macports.org/'
 	fi
 
 	exit 2

@@ -3,11 +3,9 @@
 Dotfiles and easy setup for my personal Mac.
 
 - **[GNU Stow][stow]** manages symlinks for dotfiles.
-- **[Homebrew Bundle][brew bundle]** manages installation of apps and tools.
 
 ## Includes
 
-- Apps, tools, and toolchains via Homebrew
 - Editor and terminal configurations
 - Shell customizations
 	- Shell prompt with [Starship](https://starship.rs)
@@ -35,4 +33,3 @@ nicely on your system.
 Feel free to use, remix, and distribute parts of, or the whole of, this config however you see fit. 
 
 [stow]: https://www.gnu.org/software/stow/
-[brew bundle]: https://docs.brew.sh/Brew-Bundle-and-Brewfile
