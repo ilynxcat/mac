@@ -70,4 +70,11 @@
 		"JSON": ["mcmeta"],
 		"Git Ignore": ["packwizignore"],
 	},
+	"lsp": {
+		"sourcekit-lsp": {
+			"binary": {
+				"path": "/Library/Developer/Toolchains/swift-latest.xctoolchain/usr/bin/sourcekit-lsp",
+			},
+		},
+	},
 }
