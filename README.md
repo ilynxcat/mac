@@ -1,8 +1,6 @@
 # .mac
 
-Dotfiles and easy setup for my personal Mac.
-
-- **[GNU Stow][stow]** manages symlinks for dotfiles.
+Dotfiles and easy setup for my personal Mac. **[GNU Stow][stow]** manages symlinks for dotfiles.
 
 ## Includes
 
@@ -16,19 +14,20 @@ Dotfiles and easy setup for my personal Mac.
 	- Navigation conveniences
 	- Case-insensitive path completions and globs
 	- Tool aliases
-	- SSH keys quietly auto-load from Keychain on first shell open
+- SSH keys automatically load from Keychain on first shell init
 - Other configuration and utilities (Java, Git)
 
-## Setup
+## License/Usage
+
+Before executing, please read the contents of _apply.zsh_ first.
 
 ```sh
-/bin/zsh -c "$(curl -fsSL https://raw.githubusercontent.com/iLynxcat/mac/HEAD/update.zsh)"
+# To apply certain packages (i.e. only git, java, shell) just append those packages to the end of this command
+zsh <(curl -fsSL https://raw.githubusercontent.com/ilynxcat/mac/main/apply.zsh)
 ```
 
 This repository is only maintained for my own personal use. Please don't expect anything to work
 nicely on your system.
-
-## License/Usage
 
 Feel free to use, remix, and distribute parts of, or the whole of, this config however you see fit. 
 
