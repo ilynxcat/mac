@@ -7,16 +7,27 @@ die() {
 }
 
 confirm() {
+	[[ -t 0 ]] || die confirm: confirmation required but no terminal is available
+
 	local question=$1 default=${2:-y} answer hint
 	if [[ "$default" == y ]];
 		then hint='[Y/n]';
 		else hint='[y/N]';
 	fi
 
-	read -r "answer?$question $hint " || return 1 # default NO if not interactive
+	read -r "answer?$question $hint " || return 1
 
 	[[ -z "$answer" ]] && answer="$default"
 	[[ "$answer" == [yY] ]]
+}
+
+has_package() {
+  local needle=$1; shift
+  local p
+  for p in "$@"; do
+    [[ $p == "$needle" ]] && return 0
+  done
+  return 1
 }
 
 [[ "$(uname -s)" == Darwin ]] || die "Unsupported operating system: $(uname -s)"
@@ -80,7 +91,7 @@ else
 fi
 
 for package in "${packages[@]}"; do
-	if (( ! ${available_packages[(Ie)$package]} )); then
+	if ! has_package "$package" "${available_packages[@]}"; then
 		print -u2 "Error: unknown package: $package"
 		print -u2 "Available packages:\n  ${available_packages[*]}"
 		exit 2
@@ -89,7 +100,7 @@ done
 
 mkdir -p "$HOME/.local/bin"
 mkdir -p "$HOME/.local/state"
-if (( ${packages[(Ie)shell]} )); then
+if has_package "shell" "${packages[@]}"; then
 	mkdir -p "$HOME/.local/state/zsh"
 fi
 
