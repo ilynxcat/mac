@@ -1,19 +1,42 @@
-mkdir -p "$HOME/.zsh/state"
-
 export HISTFILE="$HOME/.local/state/zsh/history"
-zstyle ':completion:*' cache-path "$HOME/.local/state/zsh/compcache"
+HISTSIZE=50000
+SAVEHIST=50000
+mkdir -p -- "${HISTFILE:h}"
+[[ -e "$HOME/.zsh_history" ]] && mv -i "$HOME/.zsh_history" "$HISTFILE"
 
-autoload -Uz compinit && compinit -d "$HOME/.local/state/zsh/zcompdump"
+zcache="$HOME/.cache/zsh"
+mkdir -p -- "$zcache"
+zstyle ':completion:*' use-cache on
+zstyle ':completion:*' cache-path "$zcache/compcache"
+
+# Set up on-demand completions
+() {
+	local dir="$zcache/site-functions"
+ 	mkdir -p -- "$dir"
+	fpath=("$dir" $fpath)
+
+	gen() {
+		local file="$dir/$1"
+		shift
+		[[ -s $file ]] && return
+		command -v -- "$1" >/dev/null || return 0
+		"$@" >| "$file"
+	}
+
+	gen _rustup "$HOME/.cargo/bin/rustup" completions zsh
+	gen _cargo  "$HOME/.cargo/bin/rustup" completions zsh cargo
+	gen _pnpm   /opt/local/bin/pnpm completion zsh
+
+	unfunction gen
+}
+refresh_completions() {
+	rm -f -- "$zcache"/site-functions/_*(N) "$zcache"/zcompdump*(N)
+	exec zsh
+}
+autoload -Uz compinit && compinit -d "$zcache/zcompdump"
 
 # Developer directory quick-switcher
-if [[ -r "$HOME/.zsh/devdir.zsh" ]]; then
-	source "$HOME/.zsh/devdir.zsh"
-fi
-
-# pnpm completions (from MacPorts bin dir)
-if [[ -x /opt/local/bin/pnpm ]]; then
-	eval "$(/opt/local/bin/pnpm completion zsh)"
-fi
+[[ -r "$HOME/.zsh/devdir.zsh" ]] && source "$HOME/.zsh/devdir.zsh"
 
 # Case-insensitive tab completion & glob matching
 zstyle ':completion:*' matcher-list 'm:{a-z}={A-Z}'
