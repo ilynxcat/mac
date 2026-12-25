@@ -10,6 +10,11 @@ if [[ -r "$HOME/.zsh/devdir.zsh" ]]; then
 	source "$HOME/.zsh/devdir.zsh"
 fi
 
+# pnpm completions (from MacPorts bin dir)
+if [[ -x /opt/local/bin/pnpm ]]; then
+	eval "$(/opt/local/bin/pnpm completion zsh)"
+fi
+
 # Case-insensitive tab completion & glob matching
 zstyle ':completion:*' matcher-list 'm:{a-z}={A-Z}'
 setopt no_case_glob
