@@ -12,7 +12,7 @@ devdir() {
 		print -u2 "devdir: $target does not exist!"
 		[[ -t 0 ]] || return 1
 
-		read -q "?create '$target' now? [y/N] " || { print; return 1 }
+		read -q "?create '$target' now? [y/N] " || { print; return 1; }
 
 		print
 		mkdir -p -- "$target" || return
